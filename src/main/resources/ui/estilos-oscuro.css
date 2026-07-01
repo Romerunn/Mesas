@@ -1,0 +1,121 @@
+/* estilos-oscuro.css - Tema Oscuro Minimalista (Verde Monocromático) */
+.root {
+    -fx-background-color: #1b211e;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-text-fill: #e6f2ee;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #242c28;
+    -fx-padding: 20;
+    -fx-spacing: 15;
+}
+
+.sidebar .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #a3d1c1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.sidebar .button:hover {
+    -fx-background-color: #2d3b35;
+}
+
+.sidebar .button:selected, .sidebar .button:focused {
+    -fx-background-color: #4b8b73;
+    -fx-text-fill: white;
+}
+
+/* Botones principales y de acción */
+.btn-accion {
+    -fx-background-color: #4b8b73;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-accion:hover {
+    -fx-background-color: #5c9c84;
+}
+
+.btn-peligro {
+    -fx-background-color: #9e4040;
+}
+.btn-peligro:hover {
+    -fx-background-color: #bd4c4c;
+}
+
+/* Tarjetas de Mesa */
+.tarjeta-mesa {
+    -fx-background-color: #242c28;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #386c59;
+    -fx-border-width: 2;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 4);
+}
+
+.tarjeta-mesa-activa {
+    -fx-border-color: #5c9c84;
+    -fx-background-color: #2d3b35;
+}
+
+.titulo-mesa {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6f2ee;
+}
+
+.texto-cronometro {
+    -fx-font-size: 24px;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a3d1c1;
+}
+
+.precio-texto {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6f2ee;
+}
+
+/* Panel Lateral Derecho (Panel de detalles) */
+.panel-detalles {
+    -fx-background-color: #242c28;
+    -fx-padding: 20;
+    -fx-spacing: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), -10, 0, 0, 0);
+}
+
+/* Etiquetas generales */
+.label {
+    -fx-text-fill: #e6f2ee;
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Campos de texto */
+.text-field {
+    -fx-background-color: #1b211e;
+    -fx-border-color: #386c59;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 8;
+    -fx-text-fill: #e6f2ee;
+}
+.text-field:focused {
+    -fx-border-color: #5c9c84;
+}

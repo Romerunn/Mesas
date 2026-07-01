@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane minHeight="768.0" minWidth="1024.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mesas.ui.ControladorPrincipal">
+   
+   <!-- Menú Lateral Izquierdo -->
+   <left>
+      <VBox prefWidth="250.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="titulo" text="Gestor de Mesas">
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+            </Label>
+            
+            <Button fx:id="btnNavMesas" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="🎱 Mesas" />
+            <Button fx:id="btnNavProductos" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="🍔 Aperitivos/Bebidas" />
+            <Button fx:id="btnNavRegistro" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="📊 Registro" />
+            <Button fx:id="btnNavEditarMesas" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="✏️ Editar Mesas" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button fx:id="btnConfigUsuario" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-cursor: hand;" text="👤" textFill="#155843">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Button>
+                  <Label fx:id="lblNombreAdmin" styleClass="label" text="Administrador" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnConfig" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-cursor: hand;" text="⚙" textFill="#155843">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </left>
+
+   <!-- Área Central Dinámica (Por defecto: Tablero de Mesas) -->
+   <center>
+      <AnchorPane fx:id="panelContenidoCentral" BorderPane.alignment="CENTER">
+         <!-- Aquí se cargan dinámicamente las otras vistas, o se deja el tablero por defecto -->
+         <children>
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <content>
+                  <FlowPane fx:id="flowPaneMesas" hgap="20.0" vgap="20.0">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </FlowPane>
+               </content>
+            </ScrollPane>
+         </children>
+      </AnchorPane>
+   </center>
+   
+   <!-- Panel Lateral Derecho (Detalles de Mesa Seleccionada) -->
+   <right>
+      <VBox fx:id="panelDetallesRight" managed="false" prefWidth="300.0" styleClass="panel-detalles" BorderPane.alignment="CENTER" visible="false">
+         <children>
+            <Label fx:id="lblDetalleNombreMesa" styleClass="titulo" text="Mesa 1" />
+            <Label fx:id="lblDetalleEstado" styleClass="label" text="Estado: Libre" />
+            
+            <VBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Label fx:id="lblDetalleCronometro" styleClass="texto-cronometro" text="00:00:00" />
+                  <Label fx:id="lblDetalleCostoTiempo" styleClass="precio-texto" text="\$ 0" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" top="20.0" />
+               </VBox.margin>
+            </VBox>
+            
+            <Label styleClass="label" text="Consumos:" />
+            <ScrollPane fitToWidth="true" prefHeight="200.0" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="vboxConsumosList" spacing="5.0" />
+               </content>
+            </ScrollPane>
+            
+            <HBox alignment="CENTER_RIGHT">
+               <children>
+                  <Label styleClass="titulo" text="Total: " />
+                  <Label fx:id="lblDetalleGranTotal" styleClass="titulo" text="\$ 0" textFill="#4b8b73" />
+               </children>
+            </HBox>
+            
+            <VBox spacing="10.0">
+               <children>
+                  <Button fx:id="btnAccionPrincipal" maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-accion" text="Iniciar cronómetro" />
+                  <Button fx:id="btnAgregarProducto" maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-accion" text="Agregar producto" />
+                  <Button fx:id="btnPausarCronometro" maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-accion" text="Pausar cronómetro" />
+                  <Button fx:id="btnFinalizarSesion" maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-peligro" text="Finalizar sesión" textFill="WHITE" />
+               </children>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </VBox>
+         </children>
+      </VBox>
+   </right>
+</BorderPane>
