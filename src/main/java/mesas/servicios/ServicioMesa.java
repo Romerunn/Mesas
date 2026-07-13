@@ -50,6 +50,12 @@ public class ServicioMesa {
         mesa.setTarifaNoche(tarifaNoche);
         mesaDAO.insertar(mesa);
     }
+
+    public void editarMesa(Mesa mesa, int idMesa) {
+        double tarifaNoche = calcularTarifaNoche(mesa.getTarifaBase());
+        mesa.setTarifaNoche(tarifaNoche);
+        mesaDAO.editar(mesa, idMesa);        
+    }
     
     public void eliminarMesa(int idMesa) {
         mesaDAO.eliminar(idMesa);

@@ -52,6 +52,25 @@ public class MesaDAOImpl implements MesaDAO {
         }
     }
 
+    public void editar(Mesa mesa, int idMesa) {
+        String sql = "UPDATE mesas SET nombre = ?, tipo = ?, tarifa_base = ?, tarifa_noche = ?, posicion_x = ?, posicion_y = ? WHERE id_mesa = ?"; // Consulta SQL de edición parametrizada por identificador.
+        try (Connection conn = ConexionBD.getInstancia().getConexion(); 
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, mesa.getNombre()); 
+            pstmt.setString(2, mesa.getTipo()); 
+            pstmt.setDouble(3, mesa.getTarifaBase());
+            pstmt.setDouble(4, mesa.getTarifaNoche());
+            pstmt.setDouble(5, mesa.getPosicionX());
+            pstmt.setDouble(6, mesa.getPosicionY());
+            pstmt.setInt(7, idMesa);
+            pstmt.executeUpdate(); 
+
+        } catch (SQLException e) { 
+            System.err.println("Error al editar mesa: " + e.getMessage()); 
+        } 
+    }
+    
     @Override
     public void actualizarPosicion(int idMesa, double x, double y) {
         String sql = "UPDATE mesas SET posicion_x = ?, posicion_y = ? WHERE id_mesa = ?";

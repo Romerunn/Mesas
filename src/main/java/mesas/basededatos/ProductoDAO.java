@@ -48,6 +48,22 @@ public class ProductoDAO {
             System.err.println("Error al insertar producto: " + e.getMessage());
         }
     }
+    
+    public void editar(Producto producto) {
+        String sql = "UPDATE productos SET nombre = ?, precio = ?, ruta_imagen = ? WHERE id_producto = ?";
+        try (Connection conn = ConexionBD.getInstancia().getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, producto.getNombre());
+            pstmt.setDouble(2, producto.getPrecio());
+            pstmt.setString(3, producto.getRutaImagen());
+            pstmt.setInt(4, producto.getIdProducto());
+            pstmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.err.println("Error al actualizar producto: " + e.getMessage());
+        }
+    } 
 
     public void eliminar(int idProducto) {
         String sql = "DELETE FROM productos WHERE id_producto = ?";

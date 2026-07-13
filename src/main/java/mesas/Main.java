@@ -11,18 +11,19 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // Asegurar que la base de datos se inicializa al arrancar
+        // Asegurar que haya una conexion y un esquema
         ConexionBD.getInstancia();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/VistaPrincipal.fxml"));
-        Parent root = loader.load();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/VistaPrincipal.fxml")); // getClass() es una instancia de la clase Main. loader contiene la informacion del fxml de forma binaria.
+
+        Parent root = loader.load(); // Parent es la clase raiz que contiene jerarquicamente a los nodos del fxml. .load() carga el fxml.
         
         Scene scene = new Scene(root, 1024, 768);
         
         primaryStage.setTitle("Gestor de Mesas");
         primaryStage.setScene(scene);
-        primaryStage.setMinWidth(1024);
-        primaryStage.setMinHeight(768);
+        primaryStage.setMinWidth(1032);
+        primaryStage.setMinHeight(774);
         primaryStage.show();
     }
 

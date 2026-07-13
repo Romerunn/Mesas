@@ -75,21 +75,41 @@ public class ControladorEditarMesas implements Initializable {
 
     private void guardarMesa() {
         try {
+            
             String nombre = txtNombreMesa.getText();
             String tipo = cmbTipoMesa.getSelectionModel().getSelectedItem();
             double tarifaBase = Double.parseDouble(txtTarifaBase.getText());
             
             Mesa nuevaMesa;
-            int order = flowPaneEditorMesas.getChildren().size(); // se añade al final
-            
+            int order = flowPaneEditorMesas.getChildren().size();
+
+
+            if (tarjetaSeleccionada == null) {                
+                
             switch (tipo) {
                 case "Pool": nuevaMesa = new MesaPool(0, nombre, tarifaBase, 0, order, 0); break;
                 case "Tres Bandas": nuevaMesa = new MesaTresBandas(0, nombre, tarifaBase, 0, order, 0); break;
                 case "Ping Pong": nuevaMesa = new MesaPingPong(0, nombre, tarifaBase, 0, order, 0); break;
                 default: nuevaMesa = new MesaLibre(0, nombre, tarifaBase, 0, order, 0); break;
             }
-            
-            ServicioMesa.getInstancia().agregarMesa(nuevaMesa);
+
+                ServicioMesa.getInstancia().agregarMesa(nuevaMesa); 
+
+            } else {
+                Mesa mesaSeleccionada = tarjetaSeleccionada != null ? tarjetaSeleccionada.getMesa() : null;
+                double posicionX = mesaSeleccionada.getPosicionX();
+                switch (tipo) { 
+                case "Pool": nuevaMesa = new MesaPool(0, nombre, tarifaBase, 0, posicionX, 0); break;
+                case "Tres Bandas": nuevaMesa = new MesaTresBandas(0, nombre, tarifaBase, 0, posicionX, 0); break;
+                case "Ping Pong": nuevaMesa = new MesaPingPong(0, nombre, tarifaBase, 0, posicionX, 0); break;
+                default: nuevaMesa = new MesaLibre(0, nombre, tarifaBase, 0, posicionX, 0); break;
+                }
+
+
+                ServicioMesa.getInstancia().editarMesa(nuevaMesa, mesaSeleccionada.getIdMesa());
+
+            }
+
             limpiarFormulario();
             cargarMesas();
             
@@ -123,5 +143,6 @@ public class ControladorEditarMesas implements Initializable {
                 i++;
             }
         }
+        cargarMesas();
     }
 }

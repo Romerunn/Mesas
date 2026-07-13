@@ -134,10 +134,12 @@ public class ControladorProductosVista implements Initializable {
                 rutaRelativa = nombreNuevo;
             } else if (productoSeleccionado != null && productoSeleccionado.getRutaImagen() != null) {
                 rutaRelativa = productoSeleccionado.getRutaImagen();
+                Producto nuevo = new Producto(productoSeleccionado.getIdProducto(), nombre, precio, rutaRelativa);
+                ServicioProducto.getInstancia().editarProducto(nuevo);
+            } else {
+                Producto nuevo = new Producto(0, nombre, precio, rutaRelativa);
+                ServicioProducto.getInstancia().agregarProducto(nuevo);
             }
-
-            Producto nuevo = new Producto(0, nombre, precio, rutaRelativa);
-            ServicioProducto.getInstancia().agregarProducto(nuevo);
             
             limpiarFormulario();
             cargarProductos();

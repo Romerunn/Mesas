@@ -32,6 +32,10 @@ public class ServicioProducto {
         productoDAO.insertar(producto);
     }
 
+    public void editarProducto(Producto producto) {
+        productoDAO.editar(producto);
+    }
+
     public void eliminarProducto(int idProducto) {
         productoDAO.eliminar(idProducto);
     }

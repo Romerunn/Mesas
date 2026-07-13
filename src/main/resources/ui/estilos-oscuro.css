@@ -119,3 +119,8 @@
 .text-field:focused {
     -fx-border-color: #5c9c84;
 }
+
+.table-view .column-header .label {
+    -fx-text-fill: #1b211e;
+    -fx-font-weight: bold;
+}

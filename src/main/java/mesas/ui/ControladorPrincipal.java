@@ -112,6 +112,7 @@ public class ControladorPrincipal implements Initializable {
             AnchorPane.setLeftAnchor(vista, 0.0);
             AnchorPane.setRightAnchor(vista, 0.0);
             
+            // No reemplaza toda la ventana, reemplaza solo el panel central
             panelContenidoCentral.getChildren().setAll(vista);
         } catch (IOException e) {
             e.printStackTrace();
@@ -329,15 +330,15 @@ public class ControladorPrincipal implements Initializable {
             } else {
                 scene.getStylesheets().add(getClass().getResource("/ui/estilos.css").toExternalForm());
             }
-        } else {
+
             // Si la escena aún no está lista, nos aseguramos de que el root la tome al cargarse
-            BorderPane root = (BorderPane) panelContenidoCentral.getParent();
-            root.getStylesheets().clear();
-            if (modoOscuro) {
-                root.getStylesheets().add(getClass().getResource("/ui/estilos-oscuro.css").toExternalForm());
-            } else {
-                root.getStylesheets().add(getClass().getResource("/ui/estilos.css").toExternalForm());
-            }
+        BorderPane root = (BorderPane) panelContenidoCentral.getParent();
+        root.getStylesheets().clear();
+        if (modoOscuro) {
+            root.getStylesheets().add(getClass().getResource("/ui/estilos-oscuro.css").toExternalForm());
+        } else {
+            root.getStylesheets().add(getClass().getResource("/ui/estilos.css").toExternalForm());
+        }
         }
     }
 }

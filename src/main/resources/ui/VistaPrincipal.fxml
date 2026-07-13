@@ -27,7 +27,7 @@
             <Button fx:id="btnNavMesas" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="🎱 Mesas" />
             <Button fx:id="btnNavProductos" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="🍔 Aperitivos/Bebidas" />
             <Button fx:id="btnNavRegistro" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="📊 Registro" />
-            <Button fx:id="btnNavEditarMesas" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="✏️ Editar Mesas" />
+            <Button fx:id="btnNavEditarMesas" maxWidth="Infinity" mnemonicParsing="false" styleClass="button" text="✏ Editar Mesas" />
             
             <Region VBox.vgrow="ALWAYS" />
             
